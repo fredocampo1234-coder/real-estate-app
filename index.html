@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Real Estate Listings</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-brand">
+        <span class="header-eyebrow">Premium Properties</span>
+        <h1 class="header-title">Real Estate Listings</h1>
+      </div>
+      <span class="property-count" id="property-count"></span>
+    </div>
+  </header>
+
+  <main class="main-content">
+
+    <div class="status-bar" id="status-bar">
+      <div class="loader" id="loader">
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+        <span class="loader-dot"></span>
+        <span class="loader-label">Fetching listings…</span>
+      </div>
+      <div class="error-message" id="error-message" style="display:none">
+        <span class="error-icon">⚠</span>
+        <span id="error-text">Unable to load listings.</span>
+        <button class="retry-btn" onclick="loadProperties()">Retry</button>
+      </div>
+    </div>
+
+    <div class="properties-grid" id="properties-grid"></div>
+
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2025 Real Estate Listings. All rights reserved.</p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="script.js"></script>
+</body>
+</html>

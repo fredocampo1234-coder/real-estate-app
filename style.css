@@ -1,0 +1,386 @@
+/* =============================================
+   DESIGN TOKENS
+   ============================================= */
+:root {
+  --bg:           #EDF0F7;
+  --surface:      #FFFFFF;
+  --navy:         #0F1D42;
+  --navy-light:   #1E3264;
+  --gold:         #C8881E;
+  --gold-light:   #F0B953;
+  --muted:        #64748B;
+  --border:       #D4D9E8;
+  --text:         #0F1D42;
+  --card-foot-bg: #F5F7FB;
+
+  --radius:       14px;
+  --shadow:       0 2px 12px rgba(15, 29, 66, 0.07);
+  --shadow-hover: 0 10px 36px rgba(15, 29, 66, 0.15);
+
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-body:    'DM Sans', system-ui, sans-serif;
+}
+
+/* =============================================
+   RESET & BASE
+   ============================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* =============================================
+   HEADER
+   ============================================= */
+.site-header {
+  background-color: var(--navy);
+  padding: 2.25rem 2rem 2rem;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 4px 24px rgba(15, 29, 66, 0.35);
+}
+
+.header-inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.header-eyebrow {
+  display: block;
+  font-family: var(--font-body);
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 0.35rem;
+}
+
+.header-title {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+}
+
+.property-count {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.45);
+  white-space: nowrap;
+  padding-bottom: 0.2rem;
+}
+
+/* =============================================
+   MAIN CONTENT
+   ============================================= */
+.main-content {
+  flex: 1;
+  max-width: 1320px;
+  margin: 0 auto;
+  width: 100%;
+  padding: 2.5rem 2rem;
+}
+
+/* =============================================
+   LOADER & ERROR STATES
+   ============================================= */
+.status-bar {
+  margin-bottom: 1.75rem;
+}
+
+.loader {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.loader-dot {
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  animation: dot-bounce 1.3s infinite ease-in-out;
+}
+
+.loader-dot:nth-child(2) { animation-delay: 0.18s; }
+.loader-dot:nth-child(3) { animation-delay: 0.36s; }
+
+.loader-label {
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin-left: 0.25rem;
+}
+
+@keyframes dot-bounce {
+  0%, 70%, 100% { transform: translateY(0);    opacity: 0.45; }
+  35%            { transform: translateY(-7px); opacity: 1;    }
+}
+
+.error-message {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  background: #FEF2F2;
+  border: 1px solid #FECACA;
+  border-radius: var(--radius);
+  padding: 1rem 1.25rem;
+  color: #991B1B;
+  font-size: 0.88rem;
+  font-weight: 500;
+}
+
+.error-icon {
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.retry-btn {
+  margin-left: auto;
+  background: #991B1B;
+  color: #FFFFFF;
+  border: none;
+  border-radius: 6px;
+  padding: 0.4rem 0.85rem;
+  font-family: var(--font-body);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease;
+  flex-shrink: 0;
+}
+
+.retry-btn:hover { background: #7F1D1D; }
+
+/* =============================================
+   PROPERTIES GRID
+   ============================================= */
+.properties-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 1.5rem;
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  text-align: center;
+  color: var(--muted);
+  font-size: 1rem;
+  padding: 5rem 2rem;
+}
+
+/* =============================================
+   PROPERTY CARD
+   ============================================= */
+.property-card {
+  background: var(--surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--border);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+  outline: none;
+}
+
+/* Signature element: gold sweep bar */
+.property-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light));
+  transform-origin: left center;
+  transform: scaleX(0.28);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 1;
+}
+
+.property-card:hover,
+.property-card:focus-within {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow-hover);
+}
+
+.property-card:hover::before,
+.property-card:focus-within::before {
+  transform: scaleX(1);
+}
+
+/* Unit type badge */
+.unit-badge {
+  position: absolute;
+  top: 1.1rem;
+  right: 1.1rem;
+  background: var(--navy);
+  color: var(--gold-light);
+  font-family: var(--font-body);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 100px;
+  z-index: 2;
+  white-space: nowrap;
+}
+
+/* Card body */
+.card-body {
+  padding: 1.5rem 1.5rem 1.1rem;
+  flex: 1;
+}
+
+.card-developer {
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 0.4rem;
+}
+
+.card-project {
+  font-family: var(--font-display);
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--navy);
+  line-height: 1.25;
+  margin-bottom: 0.8rem;
+  /* leave room for the badge */
+  padding-right: clamp(0rem, 8vw, 2.5rem);
+}
+
+.card-location {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.38rem;
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 400;
+  line-height: 1.45;
+}
+
+.card-location svg {
+  flex-shrink: 0;
+  margin-top: 0.12rem;
+}
+
+/* Card footer with metrics */
+.card-footer {
+  display: flex;
+  align-items: stretch;
+  border-top: 1px solid var(--border);
+  background: var(--card-foot-bg);
+}
+
+.card-metric {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  padding: 0.9rem 1.25rem;
+}
+
+.metric-divider {
+  width: 1px;
+  background: var(--border);
+  align-self: stretch;
+}
+
+.metric-label {
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.metric-value {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--navy);
+}
+
+/* =============================================
+   FOOTER
+   ============================================= */
+.site-footer {
+  text-align: center;
+  padding: 1.5rem 1rem;
+  font-size: 0.78rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+  margin-top: auto;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 640px) {
+  .site-header {
+    padding: 1.6rem 1.25rem 1.4rem;
+    position: static;
+  }
+
+  .header-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .main-content {
+    padding: 1.5rem 1rem;
+  }
+
+  .properties-grid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+}
+
+/* =============================================
+   ACCESSIBILITY: REDUCED MOTION
+   ============================================= */
+@media (prefers-reduced-motion: reduce) {
+  .property-card,
+  .property-card::before,
+  .retry-btn {
+    transition: none;
+  }
+
+  .loader-dot {
+    animation: none;
+    opacity: 1;
+  }
+}
