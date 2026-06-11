@@ -16,6 +16,12 @@ const loader        = document.getElementById('loader');
 const errorMessage  = document.getElementById('error-message');
 const errorText     = document.getElementById('error-text');
 const propertyCount = document.getElementById('property-count');
+const searchInput   = document.getElementById('search-input'); // NEW
+
+/* =============================================
+   DATA STORAGE
+   ============================================= */
+let allProperties = []; // NEW: Store all properties for filtering
 
 /* =============================================
    LOAD PROPERTIES FROM SUPABASE
@@ -33,6 +39,7 @@ async function loadProperties() {
     if (error) throw error;
 
     hideLoader();
+    allProperties = data; // NEW: Save data globally
     renderProperties(data);
 
   } catch (err) {
@@ -42,6 +49,29 @@ async function loadProperties() {
 }
 
 /* =============================================
+   SEARCH / FILTER (NEW)
+   ============================================= */
+searchInput.addEventListener('input', (e) => {
+  const searchTerm = e.target.value.toLowerCase();
+  
+  const filtered = allProperties.filter(p => {
+    const developer = (p.developer || '').toLowerCase();
+    const location  = (p.location || '').toLowerCase();
+    const project   = (p.project || '').toLowerCase();
+    const unitType  = (p.unit_type || '').toLowerCase();
+
+    return (
+      developer.includes(searchTerm) ||
+      location.includes(searchTerm) ||
+      project.includes(searchTerm) ||
+      unitType.includes(searchTerm)
+    );
+  });
+
+  renderProperties(filtered);
+});
+
+/* =============================================
    RENDER CARDS
    ============================================= */
 function renderProperties(properties) {
@@ -49,7 +79,7 @@ function renderProperties(properties) {
   propertyCount.textContent = `${count} ${count === 1 ? 'property' : 'properties'}`;
 
   if (count === 0) {
-    grid.innerHTML = '<p class="empty-state">No listings found. Check back soon.</p>';
+    grid.innerHTML = '<p class="empty-state">No listings found matching your search.</p>';
     return;
   }
 
